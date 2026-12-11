@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#205957">
+<title>Atelier Matière Déco</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="style.css">
+<main>
+  <header class="top">
+    <div class="brand">ATELIER MATIÈRE DÉCO</div>
+    <h1>Transformez votre intérieur.</h1>
+    <p class="lead">Choisissez une zone, personnalisez-la et découvrez le résultat.</p>
+    <nav class="stepper" aria-label="Étapes">
+      <a href="#step1" id="nav1"><b>1</b> Sélection</a>
+      <a href="#step2" id="nav2"><b>2</b> Personnalisation</a>
+      <a href="#step3" id="nav3"><b>3</b> Résultat</a>
+    </nav>
+  </header>
+
+  <output id="status" class="toast" aria-live="polite"></output>
+
+  <!-- ÉTAPE 1 -->
+  <section id="step1" class="card">
+    <div class="card-head">
+      <h2><span class="num">1</span> Sélectionnez le meuble</h2>
+      <div class="source">
+        <button id="demo" class="ghost">Salon témoin</button>
+        <label class="btn ghost" for="photo">Importer une photo</label>
+        <input id="photo" type="file" accept="image/*" hidden>
+      </div>
+    </div>
+    <div class="select-grid">
+      <div class="stage"><canvas id="edit" class="screen" aria-label="Image à sélectionner au toucher"></canvas></div>
+      <div class="controls">
+        <p class="label">Méthode</p>
+        <div class="tabs" role="group" aria-label="Méthode de sélection">
+          <button data-tab="auto">Assistée</button>
+          <button data-tab="manual">Manuelle</button>
+          <button data-tab="sam">IA (SAM)</button>
+        </div>
+        <p id="hint" class="hint"></p>
+
+        <div id="opts-auto" class="opts">
+          <label class="range"><span>Tolérance <span id="tolv" class="val">45</span></span>
+            <input type="range" id="tol" min="8" max="140" value="45">
+            <small>Trop haute : tout le décor est sélectionné. Trop basse : il manque des morceaux.</small>
+          </label>
+        </div>
+        <div id="opts-manual" class="opts" hidden>
+          <div class="tabs small" role="group" aria-label="Pinceau">
+            <button data-mode="add">Ajouter</button>
+            <button data-mode="remove">Retirer</button>
+          </div>
+          <label class="range"><span>Taille du pinceau <span id="radv" class="val">16</span></span>
+            <input type="range" id="radius" min="3" max="55" value="16">
+          </label>
+        </div>
+        <div id="opts-sam" class="opts" hidden>
+          <button id="openAdv" class="ghost">Configurer le serveur IA</button>
+        </div>
+
+        <div class="row">
+          <button id="undo" class="ghost">Annuler</button>
+          <button id="clear" class="ghost">Tout effacer</button>
+        </div>
+        <p class="selected"><output id="selection"></output></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 2 -->
+  <section id="step2" class="card">
+    <h2><span class="num">2</span> Personnalisez la finition</h2>
+    <div class="tabs finish-tabs" role="group" aria-label="Type de finition">
+      <button data-finish="style">Couleur et matière</button>
+      <button data-finish="free">Description libre (IA)</button>
+    </div>
+
+    <div id="finish-style">
+      <div class="custom-grid">
+        <div>
+          <p class="label">Couleur</p>
+          <div class="palette" id="palette">
+            <button class="sw" data-color="#387457" style="--c:#387457" aria-label="Vert émeraude" title="Vert émeraude"></button>
+            <button class="sw" data-color="#2f4a6d" style="--c:#2f4a6d" aria-label="Bleu nuit" title="Bleu nuit"></button>
+            <button class="sw" data-color="#b5603f" style="--c:#b5603f" aria-label="Terracotta" title="Terracotta"></button>
+            <button class="sw" data-color="#c79a3b" style="--c:#c79a3b" aria-label="Moutarde" title="Moutarde"></button>
+            <button class="sw" data-color="#c98f95" style="--c:#c98f95" aria-label="Rose poudré" title="Rose poudré"></button>
+            <button class="sw" data-color="#7a5c3e" style="--c:#7a5c3e" aria-label="Brun chaud" title="Brun chaud"></button>
+            <button class="sw" data-color="#a7a9a6" style="--c:#a7a9a6" aria-label="Gris perle" title="Gris perle"></button>
+            <button class="sw" data-color="#e4d8c3" style="--c:#e4d8c3" aria-label="Crème" title="Crème"></button>
+            <label class="sw custom" title="Autre couleur"><input type="color" id="color" value="#387457" aria-label="Autre couleur"></label>
+          </div>
+        </div>
+        <div>
+          <p class="label">Matière</p>
+          <div class="materials" id="materials">
+            <button data-texture="Velours"><canvas width="72" height="72"></canvas><span>Velours</span></button>
+            <button data-texture="Lin"><canvas width="72" height="72"></canvas><span>Lin</span></button>
+            <button data-texture="Bouclé"><canvas width="72" height="72"></canvas><span>Bouclé</span></button>
+          </div>
+          <input type="hidden" id="texture" value="Velours">
+        </div>
+        <div>
+          <label class="range"><span>Variation du grain <span id="seedv" class="val">7</span></span>
+            <input type="range" id="seed" min="1" max="99" value="7">
+          </label>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="useAI"> Rendu réaliste par IA <small>(utilise la couleur et la matière choisies, serveur requis)</small></label>
+      <p id="autoPrompt" class="hint" hidden></p>
+    </div>
+
+    <div id="finish-free" hidden>
+      <label class="wide">Décrivez ce qui doit apparaître dans la zone sélectionnée (en anglais)
+        <input id="prompt" type="text" placeholder="ex. framed photo of a football player in a red jersey">
+      </label>
+      <p class="hint">Décrivez le résultat final, pas l’action. La couleur et la matière ci-dessus ne sont pas utilisées dans ce mode.</p>
+    </div>
+
+    <div class="cta">
+      <button id="apply" class="primary big">Appliquer la finition</button>
+      <button id="preset" class="ghost">Style « salle de lecture »</button>
+    </div>
+
+    <details id="advanced">
+      <summary>Connexion au serveur IA</summary>
+      <p class="hint">Nécessaire pour la sélection IA (SAM) et la génération par IA. Collez l’adresse publique du notebook Colab : elle est mémorisée sur cet appareil.</p>
+      <label class="wide">Adresse du serveur <input id="server" type="text" placeholder="https://…gradio.live"></label>
+    </details>
+  </section>
+
+  <!-- ÉTAPE 3 -->
+  <section id="step3" class="card">
+    <div class="card-head">
+      <h2><span class="num">3</span> Votre résultat</h2>
+      <div class="tabs small" id="views" role="group" aria-label="Affichage">
+        <button data-view="before">Avant</button>
+        <button data-view="split">Comparaison</button>
+        <button data-view="after">Après</button>
+      </div>
+    </div>
+    <div class="stage hero" id="stage">
+      <canvas id="compare" class="screen" aria-label="Comparaison avant / après"></canvas>
+      <span id="tagBefore" class="tag left">Avant</span>
+      <span id="tagAfter" class="tag right">Après</span>
+      <div id="empty" class="empty"><p>Appliquez une finition pour voir la comparaison.</p></div>
+      <input id="split" type="range" min="0" max="100" value="50" aria-label="Curseur avant / après">
+      <button id="fs" class="fs" title="Plein écran" aria-label="Plein écran">⤢</button>
+    </div>
+    <div class="cta">
+      <a id="download" class="btn primary big" download="ma-variante.png">Télécharger le résultat</a>
+      <button id="save" class="ghost">Enregistrer dans la galerie</button>
+      <button id="regen" class="ghost">Régénérer</button>
+      <button id="reset" class="ghost">Revenir à l’original</button>
+    </div>
+    <h3>Vos variantes</h3>
+    <div id="gallery" class="gallery"></div>
+    <p id="galleryEmpty" class="hint">Aucune variante enregistrée pour l’instant.</p>
+  </section>
+
+  <details class="tools">
+    <summary>Outils d’évaluation</summary>
+    <div class="row">
+      <button id="score" class="ghost">Évaluer le masque du salon</button>
+      <button id="tests" class="ghost">Vérifier mon code</button>
+    </div>
+    <output id="iou"></output>
+    <pre id="report"></pre>
+  </details>
+</main>
+<script src="assets.js"></script>
+<script src="model.js"></script>
+<script src="studio.js"></script>
+</html>
