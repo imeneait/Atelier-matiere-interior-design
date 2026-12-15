@@ -44,6 +44,7 @@ edit.onpointerdown=e=>{if(!original)return;edit.setPointerCapture(e.pointerId);s
 edit.onpointermove=e=>{if(drawing&&['add','remove'].includes(mode))touch(e);};edit.onpointerup=edit.onpointercancel=()=>drawing=false;
 const hints={auto:'Touchez une fois le meuble : toute la zone de couleur proche est sélectionnée.',add:'Peignez sur le meuble pour ajouter des zones à la sélection.',remove:'Peignez pour retirer des zones (le coussin, les pieds…).',sam:'Touchez le meuble : l’IA trouve ses contours. Nécessite le serveur IA.'};
 function setMode(m){mode=m;if(m==='add'||m==='remove')lastManual=m;
+ edit.classList.toggle('painting',m==='add'||m==='remove');
  const tab=(m==='add'||m==='remove')?'manual':m;
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
