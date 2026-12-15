@@ -71,7 +71,8 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 
 .stage{position:relative;border-radius:14px;overflow:hidden;background:#ddd6c7}
 .screen{display:block;width:100%;height:auto;touch-action:none}
-#edit{cursor:crosshair}
+#edit{cursor:crosshair;touch-action:pan-y}
+#edit.painting{touch-action:none}
 #compare{touch-action:pan-y;cursor:ew-resize}
 
 /* Étape 2 */
